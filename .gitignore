@@ -1,0 +1,16 @@
+# Secretos y datos personales: nunca al historial
+.env
+data/
+vault/
+*.log
+changes.log
+latency.log
+# Voz: modelos, entornos y muestras pesadas o personales
+voice/venv/
+voice/xtts/
+voice/models/
+voice/ref/
+voice/ref-fish/
+voice/pruebas/
+voice/server.log
+.DS_Store

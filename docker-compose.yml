@@ -1,0 +1,35 @@
+# Jarvis local: solo el servidor de OpenJarvis, usando Claude por API.
+# - Sin Ollama (no usamos modelo local).
+# - Puerto ligado a 127.0.0.1: solo tu Mac puede entrar, nadie en tu wifi.
+# - No se reinicia solo: lo levantas cuando quieras (`docker compose up -d`).
+# Nombre de proyecto propio: evita un registro roto que dejó Docker en el
+# proyecto anterior (contenedor fantasma 322dca2ceae0).
+name: jarvis-local
+
+services:
+  jarvis:
+    build:
+      context: ../OpenJarvis
+      # Copia del Dockerfile oficial con Rust 1.89 (el oficial trae 1.88 y falla).
+      dockerfile: ../openjarvis-local/Dockerfile
+    image: openjarvis-local:latest
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Motor local y gratis: el Ollama que corre en tu Mac (con su GPU).
+      - OPENJARVIS_ENGINE_DEFAULT=ollama
+      - OLLAMA_HOST=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Tu configuración, tus datos y tus tokens viven aquí, en tu Mac.
+      - ./data:/home/openjarvis/.openjarvis
+      # Recordatorios exportados (solo lectura: Jarvis puede leer, no modificar).
+      - ./vault:/vault:ro
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
