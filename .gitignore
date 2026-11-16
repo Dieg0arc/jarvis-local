@@ -25,3 +25,5 @@ voice/ref-ultron/
 voice/frases.txt
 # Libreta personal: cobros, clases y gimnasio
 vida.json
+# Proyectos que Jarvis aprende hablando (enlaces, documentos): privados
+proyectos.json
