@@ -14,3 +14,12 @@ voice/ref-fish/
 voice/pruebas/
 voice/server.log
 .DS_Store
+
+# Voz de Ultron: entorno del generador y audios de las frases (se regeneran con JARVIS_SELFTEST=frases)
+voice/edge/
+voice/ultron/
+# Rutina de la mañana: tus enlaces personales (Spotify, Meet…)
+routine.json
+voice/ultron-clon/
+voice/ref-ultron/
+voice/frases.txt

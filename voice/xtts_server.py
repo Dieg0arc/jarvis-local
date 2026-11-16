@@ -13,9 +13,14 @@ from TTS.api import TTS
 here = os.path.dirname(os.path.abspath(__file__))
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 5005
 parent = os.getppid()
-# Voz elegida por Diego: la de Fish Audio «jarvis en español» (audios de ejemplo en ref-fish/).
+# UNA sola voz en toda la app: la de Ultron (Álvaro). Las frases fijas suenan con el audio original de Álvaro y todo lo
+# demás con este clon local, hecho con esas mismas frases (ref-ultron/). Medido con el codificador de voz de XTTS:
+# el clon se parece a Álvaro 0,74, igual que otra frase real de Álvaro (0,73); el clon de Fish daba 0,14 (otra persona).
+# Antes (14-nov): la voz de Fish Audio «jarvis en español» (ref-fish/), que queda como respaldo si faltan las de Álvaro.
+ultron = [os.path.join(here, "ref-ultron", n) for n in ("ultron-1.wav", "ultron-2.wav")]
 fish = [os.path.join(here, "ref-fish", n) for n in ("fish-1.wav", "fish-2.wav")]
-refs = [f for f in fish if os.path.exists(f)] or [os.path.join(here, "ref/jarvis_ref.wav")]
+refs = ([f for f in ultron if os.path.exists(f)] or [f for f in fish if os.path.exists(f)]
+        or [os.path.join(here, "ref/jarvis_ref.wav")])
 latents = None
 lock = threading.Lock()
 ready = threading.Event()
