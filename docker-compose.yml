@@ -1,5 +1,6 @@
-# Jarvis local: solo el servidor de OpenJarvis, usando Claude por API.
-# - Sin Ollama (no usamos modelo local).
+# SERVIDOR DE OPENJARVIS (LEGADO). La app de Jarvis (Mac) ya NO lo necesita desde el WP0.4: habla directo con Ollama.
+# Este contenedor solo se conserva por si se quiere volver a usar; se puede apagar (`docker stop jarvis-local-jarvis-1`).
+# - El modelo vive en Ollama (en el Mac, no aquí): ver OLLAMA_HOST más abajo.
 # - Puerto ligado a 127.0.0.1: solo tu Mac puede entrar, nadie en tu wifi.
 # - No se reinicia solo: lo levantas cuando quieras (`docker compose up -d`).
 # Nombre de proyecto propio: evita un registro roto que dejó Docker en el
