@@ -27,3 +27,10 @@ voice/frases.txt
 vida.json
 # Proyectos que Jarvis aprende hablando (enlaces, documentos): privados
 proyectos.json
+# Tus gastos (los anota Jarvis al confirmar una tarjeta): privados
+gastos.json
+gastos.json.bak
+# Tu plata ahora mismo (ahorro por cajita, deuda y cupo de la tarjeta): privado
+dinero.json
+# Copias de seguridad de tus datos privados
+*.bak
